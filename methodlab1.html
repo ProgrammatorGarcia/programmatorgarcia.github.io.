@@ -1,153 +1,848 @@
 <!DOCTYPE html>
-<html>
-<title>
-Method Lab
-</title>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Method notes and Method Lab for Logic &amp; Computation. Learn how Java methods, parameters, and return values work, then finish a two-menu terminal program by writing seven methods.">
+  <title>Method Notes &amp; Lab | Logic &amp; Computation</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="site-shell.css">
+  <link rel="stylesheet" href="assignment1.css">
+  <style>
+    /* Use Assignment1's course theme; these rules only arrange lab-specific elements. */
+    .fundamentals-content > .assignment-jumps,
+    .fundamentals-content > .phase,
+    .fundamentals-content > .lab-footer { margin-top: 24px; }
+    .fundamentals-content .problem h3 { margin-top: 0; }
+    .fundamentals-content .phase h2 { margin-top: 0; }
+    .fundamentals-content .table-wrap { max-width: 100%; overflow-x: auto; }
+    .fundamentals-content .note,
+    .fundamentals-content .hint,
+    .fundamentals-content .check {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border: 1px solid var(--site-line);
+      border-left: 3px solid var(--site-blue);
+      border-radius: 6px;
+      background: var(--site-panel-strong);
+    }
+    .fundamentals-content .check { border-left-color: var(--site-gold); }
+    .fundamentals-content .problem-meta { color: var(--site-muted) !important; }
+    .fundamentals-content .example-label { margin-top: 16px; font-weight: 700; }
+    .fundamentals-content [id] { scroll-margin-top: 24px; }
+    .fundamentals-content .lab-footer { padding: 16px 0; }
+    .fundamentals-content .step-title { margin-top: 24px; font-weight: 700; color: var(--site-text-bright) !important; }
+    .fundamentals-content code.keep-together { white-space: nowrap; overflow-wrap: normal; }
+    .fundamentals-content .table-wrap--wide table { min-width: 640px; }
+    @media print {
+      body { color: #111 !important; background: #fff !important; }
+      .fundamentals-content .home-card,
+      .fundamentals-content .note,
+      .fundamentals-content .hint,
+      .fundamentals-content .check,
+      .fundamentals-content th {
+        color: #111 !important; background: #fff !important; box-shadow: none;
+      }
+      .fundamentals-content .home-card { border-color: #bbb; }
+      .fundamentals-content p,
+      .fundamentals-content li,
+      .fundamentals-content h2,
+      .fundamentals-content h3,
+      .fundamentals-content th,
+      .fundamentals-content td { color: #111 !important; }
+      .fundamentals-content code { color: #164b37 !important; }
+      .fundamentals-content pre { color: #111 !important; background: #f5f5f5 !important; box-shadow: none; }
+      .fundamentals-content pre code { color: inherit !important; }
+      .fundamentals-content .assignment-jumps,
+      .fundamentals-content .back-link,
+      .fundamentals-content .lab-footer { display: none; }
+      .fundamentals-content h2,
+      .fundamentals-content h3 { break-after: avoid; }
+    }
+  </style>
   <script src="site-header.js" defer></script>
 </head>
-<body style="background-color: black;">
-<h1 style="color:white;">Logic & Computation Madness in our Methods Lab
-    <div style = 
-    "float: right;
-    position: relative;
-    top: 10px;
-    right: 10px;">
+<body>
+<h1>Method Notes &amp; Lab</h1>
+<main class="assignment-content fundamentals-content">
+  <a class="back-link" href="index.html#assignments">← Back to assignments</a>
 
-    <img src="Veritas_crest_1C.png"
-    width="150px",
-    height=" auto"/>
-    
-</div> 
-</h1>
-    <div style =
-    "font-family: monospace;
-    white-space: pre-wrap;
-    display: block;
-    color:white;
-    font-size: 15px;
-    text-align: left;
-    ">
+  <section class="home-card home-card--accent" aria-labelledby="intro-heading">
+    <p class="home-kicker">Logic &amp; Computation · Java notes and laboratory</p>
+    <h2 id="intro-heading">Teach your program new verbs</h2>
+    <p>Variables are the nouns of a program. Methods are the verbs. A method is a named block of code that runs whenever you call its name. This page starts with notes on methods and the program from class. Then you use methods to finish a terminal program with two menus.</p>
+    <p class="lab-meta">Method notes · The class program · One lab · Seven methods to write</p>
+  </section>
 
-Today you will finally recieve your first lab that is one overarching problem.
-You are to design a working program that provides the utility of the
-given functions in the terminal system.
+  <nav class="assignment-jumps home-card" aria-label="Page sections">
+    <a href="#notes">Method notes</a>
+    <a href="#class-program">The class program</a>
+    <a href="#lab">The lab</a>
+    <a href="#starter">Starter code</a>
+    <a href="#how">How the terminal works</a>
+    <a href="#first-method">Your first method</a>
+    <a href="#main-menu">Main terminal</a>
+    <a href="#math-menu">Math terminal</a>
+    <a href="#submit">Before submitting</a>
+  </nav>
 
-The main method runs a simple terminal that can run 4 functions, each one
-different from the rest. The user (you) can input a value between 1-5 which 
-will allow the user to "navigate" through the terminal and perform the methods 
-from the program. 
+  <section class="home-card phase" id="notes" aria-labelledby="notes-heading">
+    <p class="home-kicker">Notes</p>
+    <h2 id="notes-heading">Methods in Java</h2>
 
-I have provided to you the foundation of the terminal. The terminal runs and has only
-basic functionality. It can navigate from the main terminal to the math terminal and back,
-and it can exit out when the user inputs "5", but nothing more.
+    <article id="notes-what">
+      <h3>What is a method?</h3>
+      <p>A method is a block of code with a name. Writing the method teaches the program how to do a job. Calling the method tells the program to do that job now. Methods are also called functions.</p>
+      <ul>
+        <li>You write the code once and call it as many times as you like.</li>
+        <li>Each method does one job, which keeps <code>main</code> short and readable.</li>
+        <li>When a job needs fixing, there is one place to fix it.</li>
+      </ul>
+      <p>You have been calling methods since the first lab. <code>System.out.println(...)</code>, <code>keyboard.nextInt()</code>, and <code>word.length()</code> are methods that someone else wrote. <code>main</code> is a method too. It is the one Java runs first.</p>
+    </article>
 
-Your job is to fill in and complete the functionality of the program. 
-You will create methods that execute code and perform the tasks in the terminal.
-The primary condition of this lab is that methods are ONLY ALLOWED in the main method.
-I should not see any blocks of code in the if statements, only a single method.
-Other than that, you have the complete creative liberty of designing your methods and quips
-for the terminal, so long as it ultimately fulfills the task/action at hand.
+    <article id="notes-first">
+      <h3>A first method</h3>
+      <p>This program has two methods: <code>main</code> and <code>helloWorld</code>.</p>
+      <pre><code>public class MethodsLecture
+{
+    public static void main(String[] args)
+    {
+        helloWorld();
+        helloWorld();
+        helloWorld();
+    }
 
+    public static void helloWorld()
+    {
+        System.out.println("Hello world!!!");
+    }
+}</code></pre>
+      <p class="example-label">Output</p>
+      <pre><code>Hello world!!!
+Hello world!!!
+Hello world!!!</code></pre>
+      <p>The method is written once and called three times. Each call runs the method’s code one time. Here is what happens at each call.</p>
+      <ol>
+        <li><code>main</code> reaches the line <code>helloWorld();</code>.</li>
+        <li>Java jumps to the <code>helloWorld</code> method and runs the lines between its braces.</li>
+        <li>At the method’s closing brace, Java returns to <code>main</code> and continues with the next line.</li>
+      </ol>
+      <p class="note"><strong>Where a method goes.</strong> Write each method inside the braces of the class and outside the braces of <code>main</code>. One method never goes inside another. The order of the methods in the file does not matter, because Java always starts at <code>main</code>.</p>
+    </article>
 
+    <article id="notes-header">
+      <h3>Reading the first line of a method</h3>
+      <p>The first line of a method is its header. Every word in it has a job.</p>
+      <pre><code>public static void helloWorld()</code></pre>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Part</th><th scope="col">What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>public</code></td><td>Any file in the project may use this method. The other choice, <code>private</code>, keeps a method for its own file.</td></tr>
+            <tr><td><code>static</code></td><td>The method belongs to the class itself, so <code>main</code> can call it by name right away. A method without <code>static</code> needs an object first. Objects come later in the course.</td></tr>
+            <tr><td><code>void</code></td><td>The return type. It names the type of value the method gives back. <code>void</code> means the method gives nothing back. It runs its code and stops.</td></tr>
+            <tr><td><code class="keep-together">helloWorld</code></td><td>The name you chose. You use it to call the method.</td></tr>
+            <tr><td><code>()</code></td><td>The parameters: the values the method needs in order to work. Empty parentheses mean it needs none.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>For this class, begin every method with <code>public static</code>.</strong> The return type, the name, and the parameters are the parts you change to suit each method.</p>
+    </article>
+
+    <article id="notes-params">
+      <h3>Parameters</h3>
+      <p>A method that always prints the same message can do only one thing. A method that can greet any name is more useful. A <strong>parameter</strong> is a variable that receives a value when the method is called.</p>
+      <pre><code>public static void betterHello(String name)
+{
+    System.out.println("Hello " + name + "!!!");
+}</code></pre>
+      <p>Write a parameter the way you declare a variable: a type, then a name. Parameters can be of any type, including arrays: <code>(String name)</code>, <code>(int number)</code>, <code>(int[] numArray)</code>.</p>
+      <p>The value you put between the parentheses of a call is handed to the parameter. There is more than one way to supply it.</p>
+      <pre><code>betterHello("Bobby");
+
+String name = "Pepito";
+betterHello(name);
+
+String differentName = "Sir Gunther the Penguin";
+betterHello(differentName);</code></pre>
+      <p class="example-label">Output</p>
+      <pre><code>Hello Bobby!!!
+Hello Pepito!!!
+Hello Sir Gunther the Penguin!!!</code></pre>
+      <div class="table-wrap">
+        <table>
+          <caption>What the parameter holds during each call</caption>
+          <thead>
+            <tr><th scope="col">The call</th><th scope="col"><code>name</code> inside <code>betterHello</code></th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>betterHello("Bobby");</code></td><td><code>"Bobby"</code></td></tr>
+            <tr><td><code>betterHello(name);</code></td><td><code>"Pepito"</code></td></tr>
+            <tr><td><code>betterHello(differentName);</code></td><td><code>"Sir Gunther the Penguin"</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>The names do not have to match.</strong> A variable in <code>main</code> and a parameter in a method are two separate variables. The call hands the value from one to the other.</p>
+    </article>
+
+    <article id="notes-many">
+      <h3>More than one parameter</h3>
+      <p>A method can take several parameters. Separate them with commas.</p>
+      <pre><code>public static void printFruit(String fruit, int count)
+{
+    System.out.println("I have " + count + " " + fruit + ".");
+}</code></pre>
+      <pre><code>printFruit("mangoes", 3);    // prints I have 3 mangoes.</code></pre>
+      <p>Every call must supply a value for every parameter, in the same order and of the right type. These two calls do not compile.</p>
+      <pre><code>printFruit("mangoes");       // the count is missing
+printFruit(3, "mangoes");    // the values are in the wrong order</code></pre>
+    </article>
+
+    <article id="notes-return">
+      <h3>Giving a value back with <code>return</code></h3>
+      <p>Every method so far has been <code>void</code>. It does its work and gives nothing back. To get an answer out of a method, replace <code>void</code> with the type of the answer, and use <code>return</code> to send the answer back.</p>
+      <pre><code>public static int square(int number)
+{
+    return number * number;
+}</code></pre>
+      <p>When the call finishes, <code>square(7)</code> stands for the value <code>49</code>. You can store that value, print it, or use it in a calculation.</p>
+      <pre><code>int answer = square(7);
+System.out.println("7 squared is " + answer);    // prints 7 squared is 49
+
+System.out.println(square(3) + square(4));       // prints 25</code></pre>
+      <div class="table-wrap">
+        <table>
+          <caption>The return type tells you what comes back</caption>
+          <thead>
+            <tr><th scope="col">Header</th><th scope="col">What the method gives back</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>public static void helloWorld()</code></td><td>Nothing</td></tr>
+            <tr><td><code>public static int square(int number)</code></td><td>A whole number</td></tr>
+            <tr><td><code>public static double average(int a, int b)</code></td><td>A decimal number</td></tr>
+            <tr><td><code>public static boolean isEven(int number)</code></td><td><code>true</code> or <code>false</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Printing is not returning.</strong> A <code>void</code> method may print on the screen, but it hands nothing to the line that called it. A method with a return type must end by returning a value of that type. A <code>return</code> statement also ends the method at once.</p>
+    </article>
+
+    <article id="notes-arrays">
+      <h3>Methods and arrays</h3>
+      <p>Here is a method that does a larger job. It sorts an array of integers from least to greatest. A second method prints an array on one line.</p>
+      <pre><code>public static void sortArray(int[] arr)
+{
+    // Visit each position in the array.
+    for (int i = 0; i &lt; arr.length; i++)
+    {
+        // Compare it with every number after it.
+        for (int j = i; j &lt; arr.length; j++)
+        {
+            // If the number at i is bigger, swap the two.
+            if (arr[i] &gt; arr[j])
+            {
+                // Placeholder so a value is not lost in the swap.
+                int placeholder = arr[j];
+                arr[j] = arr[i];
+                arr[i] = placeholder;
+            }
+        }
+        // The smallest remaining number is now at position i.
+    }
+}
+
+public static void outputArray(int[] arr)
+{
+    for (int i = 0; i &lt; arr.length; i++)
+    {
+        System.out.print(arr[i] + " ");
+    }
+    System.out.println();
+}</code></pre>
+      <p>Each time the outer loop finishes one round, the smallest number that was left is in its final position. This table follows the array <code>{5, 4, 3, 2, 1}</code>.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>The array after each round of the outer loop</caption>
+          <thead>
+            <tr><th scope="col">Round finished</th><th scope="col">The array</th><th scope="col">Now in place</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>i = 0</code></td><td><code>1 5 4 3 2</code></td><td>The first number</td></tr>
+            <tr><td><code>i = 1</code></td><td><code>1 2 5 4 3</code></td><td>The first two</td></tr>
+            <tr><td><code>i = 2</code></td><td><code>1 2 3 5 4</code></td><td>The first three</td></tr>
+            <tr><td><code>i = 3</code></td><td><code>1 2 3 4 5</code></td><td>All five</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Once the method exists, sorting any array of integers takes one line.</p>
+      <pre><code>int[] arr1 = {2, 5, 7, 1, 40, 0, 4};
+int[] arr2 = {5, 4, 3, 2, 1};
+int[] arr3 = {0, 1, -1, 2, -2, 3, -2};
+
+sortArray(arr1);
+sortArray(arr2);
+sortArray(arr3);
+
+outputArray(arr1);
+outputArray(arr2);
+outputArray(arr3);</code></pre>
+      <p class="example-label">Output</p>
+      <pre><code>0 1 2 4 5 7 40
+1 2 3 4 5
+-2 -2 -1 0 1 2 3</code></pre>
+      <p class="note"><strong>A method changes the real array.</strong> When you pass an <code>int</code> or a <code>String</code>, the method receives a copy of the value. When you pass an array, the method works on the same array that <code>main</code> has. That is why <code>sortArray</code> can be <code>void</code>. It gives nothing back, and <code>arr1</code> is still sorted afterward.</p>
+    </article>
+
+    <article id="notes-mistakes">
+      <h3>When the program will not compile</h3>
+      <p>These are the errors that appear most often while learning methods. The wording below comes from the Java compiler. Your editor may phrase it a little differently, but the key words are the same.</p>
+      <div class="table-wrap table-wrap--wide">
+        <table>
+          <thead>
+            <tr><th scope="col">The message mentions</th><th scope="col">What happened</th><th scope="col">What to do</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>illegal start of expression</code></td><td>A method was written inside another method.</td><td>Move it below the closing brace of <code>main</code>, still inside the class.</td></tr>
+            <tr><td><code>non-static method … cannot be referenced from a static context</code></td><td>The header is missing <code>static</code>.</td><td>Begin the header with <code>public static</code>.</td></tr>
+            <tr><td><code>cannot be applied to given types</code></td><td>The call has too few or too many values.</td><td>Supply one value for each parameter.</td></tr>
+            <tr><td><code>incompatible types</code></td><td>A value in the call has the wrong type, or a <code>void</code> method was used as if it gave back a value.</td><td>Match each value to its parameter’s type. Check the return type.</td></tr>
+            <tr><td><code>missing return statement</code></td><td>The header promises a value, but the method does not return one.</td><td>End the method with <code>return</code> and a value of the right type.</td></tr>
+            <tr><td><code>cannot find symbol</code></td><td>The method uses a variable that was declared in a different method.</td><td>Pass the value in as a parameter.</td></tr>
+            <tr><td><code>not a statement</code></td><td>The call is missing its parentheses.</td><td>Write <code>helloWorld();</code> with the parentheses, even when they are empty.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article id="notes-summary">
+      <h3>Quick reference</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">To do this</th><th scope="col">Write this</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Write a method that needs nothing and gives nothing back</td><td><code>public static void helloWorld()</code></td></tr>
+            <tr><td>Write a method with one parameter</td><td><code>public static void betterHello(String name)</code></td></tr>
+            <tr><td>Write a method with two parameters</td><td><code>public static void printFruit(String fruit, int count)</code></td></tr>
+            <tr><td>Write a method that gives back an <code>int</code></td><td><code>public static int square(int number)</code></td></tr>
+            <tr><td>Send a value back</td><td><code>return number * number;</code></td></tr>
+            <tr><td>Call a method</td><td><code>helloWorld();</code></td></tr>
+            <tr><td>Call a method and supply a value</td><td><code>betterHello("Bobby");</code></td></tr>
+            <tr><td>Call a method and keep its answer</td><td><code>int answer = square(7);</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="home-card phase" id="class-program" aria-labelledby="class-program-heading">
+    <p class="home-kicker">In class</p>
+    <h2 id="class-program-heading">The class program</h2>
+    <p>This is the whole program from the notes in one file. To run it, save it in <code>src</code> as <code>MethodsLecture.java</code>. Change a call, add a call, or write a method of your own below the others and call it from <code>main</code>.</p>
+    <pre><code>/*
+ * Method notes: the complete program from class.
+ */
+public class MethodsLecture
+{
+    public static void main(String[] args)
+    {
+        // The method is called three times.
+        // Each call prints the message once.
+        helloWorld();
+        helloWorld();
+        helloWorld();
+
+        // Three ways to give betterHello its name.
+        betterHello("Bobby");
+
+        String name = "Pepito";
+        betterHello(name);
+
+        // The variable out here does not need the same name
+        // as the parameter inside the method.
+        String differentName = "Sir Gunther the Penguin";
+        betterHello(differentName);
+
+        // A method that gives a value back.
+        int answer = square(7);
+        System.out.println("7 squared is " + answer);
+
+        // Test the sorting method on three arrays.
+        int[] arr1 = {2, 5, 7, 1, 40, 0, 4};
+        int[] arr2 = {5, 4, 3, 2, 1};
+        int[] arr3 = {0, 1, -1, 2, -2, 3, -2};
+
+        sortArray(arr1);
+        sortArray(arr2);
+        sortArray(arr3);
+
+        outputArray(arr1);    // 0 1 2 4 5 7 40
+        outputArray(arr2);    // 1 2 3 4 5
+        outputArray(arr3);    // -2 -2 -1 0 1 2 3
+    }
+
+    // No parameters, no return value.
+    public static void helloWorld()
+    {
+        System.out.println("Hello world!!!");
+    }
+
+    // One parameter: the name to greet.
+    public static void betterHello(String name)
+    {
+        System.out.println("Hello " + name + "!!!");
+    }
+
+    // One parameter, and an int comes back.
+    public static int square(int number)
+    {
+        return number * number;
+    }
+
+    // Sorts an int array from least to greatest.
+    public static void sortArray(int[] arr)
+    {
+        // Visit each position in the array.
+        for (int i = 0; i &lt; arr.length; i++)
+        {
+            // Compare it with every number after it.
+            for (int j = i; j &lt; arr.length; j++)
+            {
+                // If the number at i is bigger, swap the two.
+                if (arr[i] &gt; arr[j])
+                {
+                    // Placeholder so a value is not lost in the swap.
+                    int placeholder = arr[j];
+                    arr[j] = arr[i];
+                    arr[i] = placeholder;
+                }
+            }
+            // The smallest remaining number is now at position i.
+        }
+    }
+
+    // Prints every value in an int array on one line.
+    public static void outputArray(int[] arr)
+    {
+        for (int i = 0; i &lt; arr.length; i++)
+        {
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
+}</code></pre>
+    <p class="example-label">Output</p>
+    <pre><code>Hello world!!!
+Hello world!!!
+Hello world!!!
+Hello Bobby!!!
+Hello Pepito!!!
+Hello Sir Gunther the Penguin!!!
+7 squared is 49
+0 1 2 4 5 7 40
+1 2 3 4 5
+-2 -2 -1 0 1 2 3</code></pre>
+  </section>
+
+  <section class="home-card phase" id="lab" aria-labelledby="lab-heading">
+    <p class="home-kicker">The lab</p>
+    <h2 id="lab-heading">Madness in Our Methods</h2>
+    <p class="problem-meta">One program · Two menus · Seven methods</p>
+    <p>This lab is one large problem. You are given a terminal program with two menus. The menus already work, but most of the choices do nothing yet. Your job is to write the methods that make every choice work.</p>
+
+    <h3>What the starter already does</h3>
+    <ul>
+      <li>It prints the main menu, reads a number, and prints the menu again after each choice.</li>
+      <li>Choice <code>3</code> opens the math menu. In the math menu, choice <code>5</code> goes back to the main menu.</li>
+      <li>In the main menu, choice <code>5</code> ends the program.</li>
+    </ul>
+
+    <h3>What you add</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Menu</th><th scope="col">Choice</th><th scope="col">Your method must</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Main</td><td><code>1</code></td><td><a href="#rock-paper-scissors">Play rock paper scissors against the computer</a></td></tr>
+          <tr><td>Main</td><td><code>2</code></td><td><a href="#first-method">Tell a story</a></td></tr>
+          <tr><td>Main</td><td><code>4</code></td><td><a href="#diamond">Print a full diamond</a></td></tr>
+          <tr><td>Math</td><td><code>1</code></td><td><a href="#factorial">Give the factorial of a number</a></td></tr>
+          <tr><td>Math</td><td><code>2</code></td><td><a href="#highest-prime">Find the highest prime number below a given number</a></td></tr>
+          <tr><td>Math</td><td><code>3</code></td><td><a href="#math-joke">Tell a math joke</a></td></tr>
+          <tr><td>Math</td><td><code>4</code></td><td><a href="#sphere">Find the volume of a sphere</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In both menus, a number that is not on the menu should print a response. The starter prints an empty line there. Replace it with a school-appropriate response of your own.</p>
+
+    <h3>The one rule</h3>
+    <p>Inside each <code>if</code> and <code>else if</code> branch, write one line: a call to a method. All of the work belongs inside your methods. The rule covers both menus.</p>
+    <pre><code>else if (input == 2)
+{
+    tellStory();
+}</code></pre>
+    <p>A branch holds no loops, no calculations, and no lists of print statements. Everything else is your choice: the names of your methods, the wording of your messages, your story, and your joke. Each method needs only to do its job.</p>
+  </section>
+
+  <section class="home-card" id="starter" aria-labelledby="starter-heading">
+    <h2 id="starter-heading">Starter code</h2>
+    <p>Save this in <code>src</code> as <code>MethodLab.java</code>. Fill in your name and date and run it once. Type <code>3</code>, then <code>5</code>, then <code>5</code>, and compare with the example run below the code.</p>
+    <pre><code>/*
+ * Name:
+ * Project: Method Lab
+ * Date:
+ */
 import java.util.Scanner;
 import java.util.Random;
 
-public class MethodLab {
-    public static void main(String[] args) {
-
+public class MethodLab
+{
+    public static void main(String[] args)
+    {
         boolean runTerminal = true;
-        Scanner scanner = new Scanner(System.in);
+        Scanner keyboard = new Scanner(System.in);
 
         System.out.println("Welcome, user. What would you like to do?");
 
-        while(runTerminal)
+        while (runTerminal)
         {
-            System.out.println("1. Play rock paper scissors");
+            System.out.println("1. Play rock paper scissors.");
             System.out.println("2. Tell me a story.");
             System.out.println("3. Math.");
             System.out.println("4. Print out a full diamond.");
             System.out.println("5. Exit out.");
-            int input = scanner.nextInt();
-            if(input == 1)
-            {
+            int input = keyboard.nextInt();
 
-            }
-            else if(input == 2)
+            if (input == 1)
             {
-
+                // TODO: Call your rock paper scissors method.
             }
-            else if(input == 3)
+            else if (input == 2)
             {
-                mathUI(scanner);
+                // TODO: Call your story method.
             }
-            else if(input == 4)
+            else if (input == 3)
             {
-
+                mathUI(keyboard);
             }
-            else if(input == 5)
+            else if (input == 4)
+            {
+                // TODO: Call your diamond method.
+            }
+            else if (input == 5)
             {
                 runTerminal = false;
             }
             else
             {
-                System.out.println(""); //Insert a school appropriate response :)
+                System.out.println("");    // TODO: Write a school-appropriate response.
             }
         }
 
         System.out.println("Until next time.");
-        
+        keyboard.close();
     }
 
-    public static void mathUI(Scanner scanner)
+    public static void mathUI(Scanner keyboard)
     {
         boolean runMath = true;
 
         System.out.println("Welcome, user. What math functions would you like to use?");
-        while(runMath)
+
+        while (runMath)
         {
             System.out.println("1. Give me the factorial of a number.");
             System.out.println("2. Find me the highest prime number below a given number.");
             System.out.println("3. Tell me a math joke.");
             System.out.println("4. Find me the volume of a sphere.");
             System.out.println("5. Exit out.");
-            int input = scanner.nextInt();
-            if(input == 1)
-            {
+            int input = keyboard.nextInt();
 
-            }
-            else if(input == 2)
+            if (input == 1)
             {
-
+                // TODO: Call your factorial method.
             }
-            else if(input == 3)
+            else if (input == 2)
             {
-
+                // TODO: Call your highest prime method.
             }
-            else if(input == 4)
+            else if (input == 3)
             {
-
+                // TODO: Call your math joke method.
             }
-            else if(input == 5)
+            else if (input == 4)
+            {
+                // TODO: Call your sphere volume method.
+            }
+            else if (input == 5)
             {
                 runMath = false;
             }
             else
             {
-                System.out.println(""); //Insert a school appropriate response :)
+                System.out.println("");    // TODO: Write a school-appropriate response.
             }
         }
     }
-    
-    
-}
 
-  
+    // TODO: Write your methods here, below mathUI and above the last brace.
+}</code></pre>
+    <p class="example-label">Example run of the starter</p>
+    <pre><code>Welcome, user. What would you like to do?
+1. Play rock paper scissors.
+2. Tell me a story.
+3. Math.
+4. Print out a full diamond.
+5. Exit out.
+3
+Welcome, user. What math functions would you like to use?
+1. Give me the factorial of a number.
+2. Find me the highest prime number below a given number.
+3. Tell me a math joke.
+4. Find me the volume of a sphere.
+5. Exit out.
+5
+1. Play rock paper scissors.
+2. Tell me a story.
+3. Math.
+4. Print out a full diamond.
+5. Exit out.
+5
+Until next time.</code></pre>
+    <p>The lines <code>3</code>, <code>5</code>, and <code>5</code> are what you type. Type whole numbers at the menus. The program expects a number there and stops with an error if it gets a word.</p>
+    <p class="note"><strong>Brace style.</strong> Put each opening brace on its own line, and line up each closing brace with its opening brace. Indent the lines inside a block by four spaces. Write your methods the same way.</p>
+  </section>
 
-    </div>
-  </body>
+  <section class="home-card phase" id="how" aria-labelledby="how-heading">
+    <p class="home-kicker">Read before you code</p>
+    <h2 id="how-heading">How the terminal works</h2>
+
+    <article id="how-loop">
+      <h3>The menu repeats until you exit</h3>
+      <p>The variable <code>runTerminal</code> starts as <code>true</code>. The <code>while</code> loop prints the menu and reads a choice for as long as it stays <code>true</code>. Choice <code>5</code> sets it to <code>false</code>, so the loop ends and the program prints <code>Until next time.</code></p>
+      <p>After any other choice, the loop goes around again and the menu comes back. You do not need to print the menu yourself. When your method finishes, Java returns to the loop.</p>
+    </article>
+
+    <article id="how-mathui">
+      <h3><code>mathUI</code> is your model</h3>
+      <p>The math menu is already a method, and the branch for choice <code>3</code> already follows the rule. It holds one line.</p>
+      <pre><code>else if (input == 3)
+{
+    mathUI(keyboard);
+}</code></pre>
+      <div class="table-wrap">
+        <table>
+          <caption>What happens when you type 3, then 5</caption>
+          <thead>
+            <tr><th scope="col">Step</th><th scope="col">What Java does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>You type <code>3</code></td><td><code>main</code> calls <code>mathUI(keyboard);</code> and waits.</td></tr>
+            <tr><td>Inside <code>mathUI</code></td><td>Its own loop prints the math menu and reads choices.</td></tr>
+            <tr><td>You type <code>5</code></td><td><code>runMath</code> becomes <code>false</code>. The loop ends, and so does the method.</td></tr>
+            <tr><td>Back in <code>main</code></td><td>Java continues after the call. The main loop goes around and prints the main menu.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Each of your methods fits into the program the same way. The branch calls it, it does its job, and Java returns to the menu.</p>
+    </article>
+
+    <article id="how-keyboard">
+      <h3>Why <code>keyboard</code> is passed along</h3>
+      <p>A method can use only its own variables: its parameters and the variables declared inside it. <code>keyboard</code> is declared inside <code>main</code>, so no other method can see it. That is why <code>mathUI</code> receives it as a parameter.</p>
+      <pre><code>public static void mathUI(Scanner keyboard)</code></pre>
+      <p>Any method of yours that reads what the user types needs the same parameter, and the call needs to supply it. A method that only prints, such as a story, needs no parameters.</p>
+      <p class="note"><strong>One Scanner for the whole program.</strong> Pass <code>keyboard</code> to the methods that need it. Do not make a second Scanner inside a method, and do not close <code>keyboard</code> inside a method. The starter closes it once, at the end of <code>main</code>.</p>
+    </article>
+  </section>
+
+  <section class="home-card phase" id="first-method" aria-labelledby="first-method-heading">
+    <p class="home-kicker">Main terminal · Choice 2</p>
+    <h2 id="first-method-heading">Your first method: tell me a story</h2>
+    <p class="problem-meta">void · No parameters · Write, call, run</p>
+    <p>Start with the story. It needs no input, so it is a good first method. The three steps here are the same three steps you will use for every method in the lab.</p>
+
+    <p class="step-title">Step 1. Write the method.</p>
+    <p>Go to the <code>TODO</code> comment near the bottom of the file, below <code>mathUI</code> and above the last closing brace. Write a <code>void</code> method with no parameters. Give it a name that says what it does, and fill it with your own story.</p>
+    <pre><code>public static void tellStory()
+{
+    System.out.println("Once upon a time, ...");
+    // Add the rest of your story here.
+}</code></pre>
+
+    <p class="step-title">Step 2. Call it from the menu.</p>
+    <p>In <code>main</code>, find the branch for choice <code>2</code>. Replace the <code>TODO</code> comment with a call to your method.</p>
+    <pre><code>else if (input == 2)
+{
+    tellStory();
+}</code></pre>
+
+    <p class="step-title">Step 3. Run and test.</p>
+    <p>Run the program and type <code>2</code>. Your story should print, and then the main menu should appear again.</p>
+    <p class="check"><strong>Check.</strong> Type <code>2</code> twice in a row. The story prints both times, with the menu after each. Then type <code>5</code> to exit.</p>
+    <p class="note"><strong>Build one method at a time.</strong> Write it, call it, and run it before you start the next one. If something stops working, you know which method to look at.</p>
+  </section>
+
+  <section class="home-card phase" id="main-menu" aria-labelledby="main-menu-heading">
+    <p class="home-kicker">Main terminal · Choices 1 and 4</p>
+    <h2 id="main-menu-heading">Main terminal methods</h2>
+    <p>These two methods are called from the menu in <code>main</code>.</p>
+
+    <article class="problem" id="rock-paper-scissors">
+      <p class="problem-meta">Scanner parameter · Random · Comparing text</p>
+      <h3>Choice 1. Play rock paper scissors</h3>
+      <p>Ask the user to type <code>rock</code>, <code>paper</code>, or <code>scissors</code>. Let the computer choose one of the three at random. Print the computer’s choice and the result. One round each time the choice is made is enough.</p>
+      <p class="example-label">Example run</p>
+      <pre><code>Rock, paper, or scissors?
+rock
+The computer chose scissors.
+You win!</code></pre>
+      <p>Your wording may differ. Here is a plan.</p>
+      <ol>
+        <li>The method reads input, so give it a <code>Scanner</code> parameter, as <code>mathUI</code> has.</li>
+        <li>Read the user’s word with <code>keyboard.next()</code>.</li>
+        <li>Make a <code>Random</code> inside the method with <code>Random random = new Random();</code>. The import is already at the top of the starter.</li>
+        <li><code>random.nextInt(3)</code> gives <code>0</code>, <code>1</code>, or <code>2</code>. Turn that number into one of the three words and store the word in a <code>String</code>.</li>
+        <li>Compare the two words and print who won.</li>
+      </ol>
+      <p class="hint"><strong>You have written this before.</strong> The comparison is <a href="assignment1.html#problem-10">Assignment 1, Problem 10</a>. There both choices were typed into the code. Here one comes from the keyboard and one from <code>Random</code>. Compare text with <code>.equals()</code>. For a refresher on <code>Random</code>, see the <a href="fundamentalslab.html#reference">Fundamentals Lab notes</a>.</p>
+      <p class="check"><strong>Check.</strong> To test every case, replace the random choice for a moment with a fixed word such as <code>"rock"</code>. Try all three of your own choices against it, then change the fixed word. The table in Assignment 1, Problem 10 lists all nine results. Put the random choice back when you finish.</p>
+    </article>
+
+    <article class="problem" id="diamond">
+      <p class="problem-meta">Nested loops · Spaces, then stars · A method that calls a method</p>
+      <h3>Choice 4. Print out a full diamond</h3>
+      <p>Print a diamond made of asterisks. The rows grow by two stars until the middle row, then shrink again. You decide the size. It may be fixed, or you may ask the user for it. A method that asks needs the <code>Scanner</code> parameter.</p>
+      <p class="example-label">Example output for size 4</p>
+      <pre><code>   *
+  ***
+ *****
+*******
+ *****
+  ***
+   *</code></pre>
+      <p>Every row is some spaces followed by some stars. Count them for size 4 before you write any code.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Row</th><th scope="col">Spaces</th><th scope="col">Stars</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>1</code></td><td><code>3</code></td><td><code>1</code></td></tr>
+            <tr><td><code>2</code></td><td><code>2</code></td><td><code>3</code></td></tr>
+            <tr><td><code>3</code></td><td><code>1</code></td><td><code>5</code></td></tr>
+            <tr><td><code>4</code></td><td><code>0</code></td><td><code>7</code></td></tr>
+            <tr><td><code>5</code></td><td><code>1</code></td><td><code>5</code></td></tr>
+            <tr><td><code>6</code></td><td><code>2</code></td><td><code>3</code></td></tr>
+            <tr><td><code>7</code></td><td><code>3</code></td><td><code>1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In the top half, each new row has one fewer space and two more stars. The bottom half is the top half in reverse, without repeating the middle row. Write the top half first and run it. Then add the bottom half.</p>
+      <p class="hint"><strong>You have written this before.</strong> The staircase in <a href="loopslab.html#problem-13">Loops Lab, Problem 13</a> printed a row of stars whose length depended on the row number. The diamond adds a loop that prints spaces before the stars. The <a href="loopslab.html#nested-notes">nested loop notes</a> show where <code>System.out.println();</code> belongs.</p>
+      <p class="note"><strong>A method may call another method.</strong> You could write a small method that prints one row, with a header such as <code>public static void printRow(int spaces, int stars)</code>. Your diamond method then becomes two loops that call it. The branch in <code>main</code> still holds one call.</p>
+      <p class="check"><strong>Check.</strong> Size <code>1</code> is a single star. Size <code>2</code> has three rows of 1, 3, and 1 stars. Size <code>4</code> matches the example: seven rows, and the widest has seven stars with no spaces before it.</p>
+    </article>
+  </section>
+
+  <section class="home-card phase" id="math-menu" aria-labelledby="math-menu-heading">
+    <p class="home-kicker">Math terminal · Choices 1–4</p>
+    <h2 id="math-menu-heading">Math terminal methods</h2>
+    <p>These four methods are called from the menu in <code>mathUI</code>. To test one, type <code>3</code> at the main menu first.</p>
+
+    <article class="problem" id="factorial">
+      <p class="problem-meta">Scanner parameter · Running product · Return value</p>
+      <h3>Choice 1. Give me the factorial of a number</h3>
+      <p>Ask for a whole number from <code>0</code> through <code>12</code> and print its factorial. The factorial of a number is the product of every whole number from <code>1</code> up to it. It is written with an exclamation mark: <code>5! = 1 × 2 × 3 × 4 × 5 = 120</code>. By definition, <code>0!</code> is <code>1</code>.</p>
+      <p class="example-label">Example run</p>
+      <pre><code>Enter a whole number from 0 through 12:
+5
+5! = 120</code></pre>
+      <p>Start a result at <code>1</code>. Use a <code>for</code> loop that counts from <code>1</code> through the number, and multiply the result by the counter each time.</p>
+      <p class="hint"><strong>You have written this before.</strong> This is the running total from <a href="loopslab.html#problem-5">Loops Lab, Problem 5</a>, with two changes. You multiply where you used to add, and the result starts at <code>1</code>, because a product that starts at <code>0</code> stays <code>0</code>.</p>
+      <p class="note"><strong>Try a return value here.</strong> One way to build this is with two methods. The first takes a number and returns its factorial, with a header such as <code>public static int factorial(int number)</code>. The second asks the user, calls the first, and prints the answer. The menu branch calls the second.</p>
+      <p class="note"><strong>Why stop at 12?</strong> The largest value an <code>int</code> can hold is <code>2,147,483,647</code>. <code>13!</code> is larger than that, so the program would print a wrong answer.</p>
+      <p class="check"><strong>Check.</strong> <code>0</code> gives <code>1</code>. <code>1</code> gives <code>1</code>. <code>5</code> gives <code>120</code>. <code>10</code> gives <code>3628800</code>. <code>12</code> gives <code>479001600</code>.</p>
+    </article>
+
+    <article class="problem" id="highest-prime">
+      <p class="problem-meta">Counting down · Prime test · boolean return value</p>
+      <h3>Choice 2. Find me the highest prime number below a given number</h3>
+      <p>Ask for a whole number and print the largest prime that is less than it. “Below” means less than. The answer for <code>29</code> is <code>23</code>, even though <code>29</code> is prime. There is no prime below <code>2</code>, so for an input of <code>2</code> or less, print a message that says so.</p>
+      <p class="example-label">Example run</p>
+      <pre><code>Enter a whole number:
+100
+The highest prime below 100 is 97.</code></pre>
+      <p>Here is a plan.</p>
+      <ol>
+        <li>Start a candidate at one less than the input.</li>
+        <li>Test whether the candidate is prime.</li>
+        <li>If it is not, subtract one and test again. Stop at the first prime you reach, or when the candidate drops below <code>2</code>.</li>
+      </ol>
+      <p class="hint"><strong>You have written this before.</strong> The prime test is <a href="assignment2.html#activity-3">Assignment 2, Activity 5</a>. Give it a method of its own that returns <code>true</code> or <code>false</code>, with a header such as <code>public static boolean isPrime(int number)</code>. Then the countdown can ask <code>isPrime(candidate)</code> each time around.</p>
+      <p class="check"><strong>Check.</strong> Try these inputs.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Input</th><th scope="col">Highest prime below it</th><th scope="col">What it tests</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>10</code></td><td><code>7</code></td><td>Skipping 9 and 8</td></tr>
+            <tr><td><code>30</code></td><td><code>29</code></td><td>The first candidate is prime</td></tr>
+            <tr><td><code>29</code></td><td><code>23</code></td><td>The input itself does not count</td></tr>
+            <tr><td><code>3</code></td><td><code>2</code></td><td>The smallest prime</td></tr>
+            <tr><td><code>2</code></td><td>None</td><td>No prime to find</td></tr>
+            <tr><td><code>10000</code></td><td><code>9973</code></td><td>A long countdown</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The last answer should look familiar. <code>9973</code> is the final prime from your Sieve in the <a href="arraylab1.html#problem-3">Array Lab</a>.</p>
+    </article>
+
+    <article class="problem" id="math-joke">
+      <p class="problem-meta">void · No parameters</p>
+      <h3>Choice 3. Tell me a math joke</h3>
+      <p>Print a math joke of your choice. This method is built the same way as your story: no parameters, no return value, and one call from the menu.</p>
+      <p class="check"><strong>Check.</strong> Type <code>3</code> at the math menu. The joke prints, and the math menu appears again. You should still be in the math menu, not the main one.</p>
+    </article>
+
+    <article class="problem" id="sphere">
+      <p class="problem-meta">Scanner parameter · Decimal input · Formula</p>
+      <h3>Choice 4. Find me the volume of a sphere</h3>
+      <p>Ask for the radius of a sphere and print its volume. The radius may be a decimal number. The formula is <code>V = 4/3 × π × r³</code>.</p>
+      <p class="example-label">Example run</p>
+      <pre><code>Enter the radius:
+3
+The volume is 113.09733552923255</code></pre>
+      <ul>
+        <li>Read the radius into a <code>double</code> with <code>keyboard.nextDouble()</code>.</li>
+        <li>Java has π built in. Write <code>Math.PI</code>.</li>
+        <li>For <code>r³</code>, multiply the radius by itself three times: <code>radius * radius * radius</code>.</li>
+      </ul>
+      <p class="note"><strong>Write <code>4.0 / 3.0</code>.</strong> When Java divides one <code>int</code> by another, it drops the decimal part, so <code>4 / 3</code> is <code>1</code>. A radius of <code>3</code> would then give about <code>84.82</code>, which is too small. You met this in <a href="assignment1.html#problem-8">Assignment 1, Problem 8</a>.</p>
+      <p class="check"><strong>Check.</strong> A radius of <code>0</code> gives <code>0.0</code>. A radius of <code>1</code> gives about <code>4.18879</code>. A radius of <code>3</code> gives about <code>113.09734</code>. Your last few digits may differ slightly.</p>
+    </article>
+  </section>
+
+  <section class="home-card" id="submit" aria-labelledby="submit-heading">
+    <h2 id="submit-heading">Before submitting</h2>
+    <ul>
+      <li>Fill in your name and date. Keep all of your methods in <code>MethodLab.java</code>.</li>
+      <li>Look at every <code>if</code> and <code>else if</code> branch in both menus. Each one holds a single method call.</li>
+      <li>Test every choice in both menus, and type a number that is not on the menu, such as <code>9</code>. Each menu gives your own response.</li>
+      <li>After each method finishes, its menu appears again. Choice <code>5</code> in the math menu returns to the main menu, and choice <code>5</code> in the main menu ends the program.</li>
+      <li>Run the checks for the factorial, the highest prime, and the sphere.</li>
+      <li>Be ready to explain why <code>keyboard</code> is passed as a parameter, and how a <code>void</code> method differs from one that returns a value.</li>
+    </ul>
+    <p>Submit <code>MethodLab.java</code> to <a href="mailto:logichomework@outlook.com">logichomework@outlook.com</a>.</p>
+  </section>
+
+  <footer class="lab-footer"><a href="index.html#assignments">← Back to assignments</a> · <a href="arraylab1.html">Review Array Notes &amp; Lab</a></footer>
+</main>
+</body>
 </html>
